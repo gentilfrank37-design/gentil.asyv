@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agahozo Connect</title>
+
+  <style>
+
+    body{
+      font-family:Poppins;
+      background:#0d1117;
+      color:white;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height:100vh;
+    }
+
+    .container{
+      background:#161b22;
+      padding:40px;
+      border-radius:20px;
+      width:350px;
+      text-align:center;
+      box-shadow:0 0 30px rgba(0,0,0,0.4);
+    }
+
+    h1{
+      color:#f3980e;
+      margin-bottom:20px;
+    }
+
+    input{
+      width:100%;
+      padding:15px;
+      border:none;
+      border-radius:10px;
+      margin-top:15px;
+      outline:none;
+    }
+
+    button{
+      margin-top:20px;
+      width:100%;
+      padding:15px;
+      border:none;
+      border-radius:10px;
+      background:#006b35;
+      color:white;
+      font-size:16px;
+      cursor:pointer;
+    }
+
+    button:hover{
+      background:#008542;
+    }
+
+    .room-code{
+      margin-top:20px;
+      font-size:22px;
+      color:#f3980e;
+      font-weight:bold;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h1>Agahozo Connect</h1>
+
+    <button onclick="generateCode()">
+      Create Room
+    </button>
+
+    <div class="room-code" id="roomCode">
+      ---
+    </div>
+
+    <input type="text" placeholder="Enter Room Code">
+
+    <button>
+      Join Call
+    </button>
+
+  </div>
+
+<script>
+
+function generateCode(){
+
+  let random =
+  "AGH-" +
+  Math.floor(Math.random() * 9000 + 1000);
+
+  document.getElementById("roomCode").innerText = random;
+}
+
+</script>
+
+</body>
+</html>
